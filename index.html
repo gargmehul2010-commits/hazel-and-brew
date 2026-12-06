@@ -349,7 +349,7 @@
     const mode = e.submitter ? e.submitter.dataset.mode : 'wa';  
     const name = document.getElementById('fName').value.trim();  
     const msg = document.getElementById('fMsg').value.trim();  
-    const text = `Hello Hazel & Brew, I'm ${name}. ${msg}`;  
+    const text = `Hello Hazel & Brew, I would like to order: ${name}. ${msg}`;  
     if (mode === 'sms') {  
       window.location.href = `sms:+${PHONE}?body=${encodeURIComponent(text)}`;  
     } else {  
