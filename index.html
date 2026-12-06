@@ -1,0 +1,365 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8" />  
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+<title>Hazel & Brew | Café in Karauli, Rajasthan</title>  
+<meta name="description" content="Hazel & Brew – a cozy minimalist café in Karauli, Rajasthan. Coffee, sandwiches, burgers, momos and French fries. Call or text 9460380160." />  
+<meta name="theme-color" content="#3b2a20" />  <script src="https://cdn.tailwindcss.com"></script>  <link rel="preconnect" href="https://fonts.googleapis.com">  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">  <script>  
+  tailwind.config = {  
+    theme: {  
+      extend: {  
+        colors: {  
+          cream: '#faf6f0',  
+          sand: '#efe6d8',  
+          hazel: '#8a5a3c',  
+          espresso: '#3b2a20',  
+          latte: '#c9a27e'  
+        },  
+        fontFamily: {  
+          serif: ['"Cormorant Garamond"', 'serif'],  
+          sans: ['Inter', 'sans-serif']  
+        }  
+      }  
+    }  
+  }  
+</script>  <style>  
+  html { scroll-behavior: smooth; }  
+  body { font-family: 'Inter', sans-serif; background: #faf6f0; color: #3b2a20; -webkit-tap-highlight-color: transparent; }  
+  .font-serif { font-family: 'Cormorant Garamond', serif; }  
+  
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }  
+  .reveal.visible { opacity: 1; transform: none; }  
+  
+  .nav-link { position: relative; }  
+  .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0; background: #8a5a3c; transition: width .3s; }  
+  .nav-link:hover::after { width: 100%; }  
+  
+  .card-img { transition: transform .8s ease; }  
+  .menu-card:hover .card-img { transform: scale(1.06); }  
+  .menu-card { transition: box-shadow .4s ease, transform .4s ease; }  
+  .menu-card:hover { box-shadow: 0 20px 40px -20px rgba(59,42,32,.35); transform: translateY(-4px); }  
+  
+  .tab-btn { transition: all .3s; }  
+  .tab-btn.active { background: #3b2a20; color: #faf6f0; border-color: #3b2a20; }  
+  
+  .img-fallback { background: linear-gradient(135deg, #efe6d8, #c9a27e); display:flex; align-items:center; justify-content:center; font-size:3.5rem; }  
+  
+  .steam span { display:inline-block; width:3px; height:26px; margin:0 4px; border-radius:3px; background: rgba(250,246,240,.7); animation: steam 2.6s infinite ease-in-out; opacity:0; }  
+  .steam span:nth-child(2){ animation-delay:.5s; height:34px; }  
+  .steam span:nth-child(3){ animation-delay:1s; }  
+  @keyframes steam { 0%{ transform: translateY(10px) scaleY(.6); opacity:0; } 50%{ opacity:.8; } 100%{ transform: translateY(-20px) scaleY(1.2); opacity:0; } }  
+  
+  .pulse-ring { animation: ring 2.2s infinite; }  
+  @keyframes ring { 0%{ box-shadow:0 0 0 0 rgba(138,90,60,.5);} 70%{ box-shadow:0 0 0 14px rgba(138,90,60,0);} 100%{ box-shadow:0 0 0 0 rgba(138,90,60,0);} }  
+  
+  .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .4s ease; }  
+  .mobile-menu.open { max-height: 400px; }  
+  
+  input, textarea { font-family: inherit; }  
+  body { padding-bottom: 76px; }  
+  @media (min-width: 768px) { body { padding-bottom: 0; } }  
+</style>  </head>  <body class="antialiased">  <!-- NAVBAR -->  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">  
+  <div class="max-w-6xl mx-auto px-5 h-16 md:h-20 flex items-center justify-between">  
+    <a href="#home" class="flex items-center gap-2" id="logo">  
+      <span class="w-9 h-9 rounded-full bg-hazel text-cream grid place-items-center font-serif text-xl font-bold">H</span>  
+      <span class="font-serif text-xl md:text-2xl font-semibold tracking-wide text-cream transition-colors" id="logoText">Hazel &amp; Brew</span>  
+    </a>  
+    <nav class="hidden md:flex items-center gap-8 text-sm text-cream" id="navLinks">  
+      <a href="#about" class="nav-link">About</a>  
+      <a href="#menu" class="nav-link">Menu</a>  
+      <a href="#visit" class="nav-link">Visit</a>  
+      <a href="#contact" class="nav-link">Contact</a>  
+      <a href="tel:+919460380160" class="px-5 py-2.5 rounded-full bg-hazel text-cream hover:bg-espresso transition">Call Now</a>  
+    </nav>  
+    <button id="burger" aria-label="Menu" class="md:hidden w-10 h-10 grid place-items-center text-cream">  
+      <svg id="burgerIcon" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h18M4 13h18M4 18h18"/></svg>  
+    </button>  
+  </div>  
+  <div id="mobileMenu" class="mobile-menu md:hidden bg-cream/95 backdrop-blur border-b border-sand">  
+    <div class="px-5 py-4 flex flex-col gap-1 text-espresso">  
+      <a href="#about" class="m-link py-3 border-b border-sand">About</a>  
+      <a href="#menu" class="m-link py-3 border-b border-sand">Menu</a>  
+      <a href="#visit" class="m-link py-3 border-b border-sand">Visit</a>  
+      <a href="#contact" class="m-link py-3">Contact</a>  
+    </div>  
+  </div>  
+</header>  <!-- HERO -->  <section id="home" class="relative min-h-[100svh] flex items-center justify-center text-center overflow-hidden bg-espresso">  
+  <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" onerror="this.style.display='none'">  
+  <div class="absolute inset-0 bg-gradient-to-b from-espresso/70 via-espresso/40 to-espresso/90"></div>    <div class="relative z-10 px-6 max-w-3xl pt-16">  
+    <div class="steam h-10 mb-2"><span></span><span></span><span></span></div>  
+    <p class="text-latte tracking-[.35em] text-xs md:text-sm uppercase mb-5">Karauli · Rajasthan</p>  
+    <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl text-cream font-semibold leading-[1.05]">  
+      Hazel <span class="italic text-latte">&amp;</span> Brew  
+    </h1>  
+    <p class="mt-6 text-cream/80 text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed">  
+      A quiet corner for good coffee, warm bites and slow conversations.  
+    </p>  
+    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">  
+      <a href="#menu" class="px-8 py-3.5 rounded-full bg-cream text-espresso font-medium hover:bg-latte transition">Explore Menu</a>  
+      <a href="tel:+919460380160" class="px-8 py-3.5 rounded-full border border-cream/60 text-cream hover:bg-cream/10 transition flex items-center justify-center gap-2">  
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>  
+        9460380160  
+      </a>  
+    </div>  
+  </div>    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-cream/70 hidden sm:block" aria-label="Scroll">  
+    <svg width="22" height="34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="20" height="32" rx="10"/><circle cx="11" cy="10" r="2" fill="currentColor"><animate attributeName="cy" values="9;20;9" dur="2s" repeatCount="indefinite"/></circle></svg>  
+  </a>  
+</section>  <!-- ABOUT -->  <section id="about" class="py-20 md:py-32">  
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 md:gap-20 items-center">  
+    <div class="reveal relative">  
+      <div class="aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden bg-sand">  
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Hazel & Brew café interior" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('img-fallback');this.outerHTML='☕'">  
+      </div>  
+      <div class="absolute -bottom-5 -right-2 md:-right-6 bg-hazel text-cream rounded-2xl px-6 py-4 shadow-xl">  
+        <p class="font-serif text-3xl leading-none">Fresh</p>  
+        <p class="text-xs tracking-widest uppercase mt-1 text-cream/80">Made daily</p>  
+      </div>  
+    </div>  
+    <div class="reveal">  
+      <p class="text-hazel tracking-[.3em] text-xs uppercase mb-4">Our Story</p>  
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight font-semibold">Simple food, honest coffee, a calm place to be.</h2>  
+      <p class="mt-6 text-espresso/70 leading-relaxed">  
+        Hazel &amp; Brew was started by <strong class="text-espresso font-medium">Abhigyan Kaushik</strong> with one idea: Karauli deserves a café that feels warm, clean and unhurried. Whether you want a hot cappuccino, a crispy burger or a plate of steaming momos, everything is prepared fresh with care.  
+      </p>  
+      <div class="mt-10 grid grid-cols-3 gap-4 text-center">  
+        <div class="py-5 rounded-2xl bg-sand/60"><p class="font-serif text-3xl text-hazel">5+</p><p class="text-xs text-espresso/60 mt-1">Favourites</p></div>  
+        <div class="py-5 rounded-2xl bg-sand/60"><p class="font-serif text-3xl text-hazel">100%</p><p class="text-xs text-espresso/60 mt-1">Fresh</p></div>  
+        <div class="py-5 rounded-2xl bg-sand/60"><p class="font-serif text-3xl text-hazel">7</p><p class="text-xs text-espresso/60 mt-1">Days open</p></div>  
+      </div>  
+    </div>  
+  </div>  
+</section>  <!-- MENU -->  <section id="menu" class="py-20 md:py-28 bg-sand/50">  
+  <div class="max-w-6xl mx-auto px-5">  
+    <div class="text-center reveal">  
+      <p class="text-hazel tracking-[.3em] text-xs uppercase mb-4">The Menu</p>  
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold">Something for every craving</h2>  
+      <p class="mt-4 text-espresso/60 text-sm">Tap “Order” to send your order directly on WhatsApp.</p>  
+    </div>  <div id="tabs" class="mt-10 flex gap-2 overflow-x-auto pb-2 md:justify-center -mx-5 px-5 no-scrollbar" style="scrollbar-width:none">  
+  <button data-cat="all" class="tab-btn active shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">All</button>  
+  <button data-cat="coffee" class="tab-btn shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">☕ Coffee</button>  
+  <button data-cat="sandwich" class="tab-btn shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">🥪 Sandwich</button>  
+  <button data-cat="burger" class="tab-btn shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">🍔 Burger</button>  
+  <button data-cat="momos" class="tab-btn shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">🥟 Momos</button>  
+  <button data-cat="fries" class="tab-btn shrink-0 px-5 py-2 rounded-full border border-espresso/20 text-sm">🍟 Fries</button>  
+</div>  
+
+<div id="menuGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>  
+
+<p class="text-center text-xs text-espresso/50 mt-10">Prices are indicative and may change. Please call to confirm.</p>
+
+  </div>  
+</section>  <!-- VISIT -->  <section id="visit" class="py-20 md:py-28">  
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 md:gap-16 items-stretch">  
+    <div class="reveal flex flex-col justify-center">  
+      <p class="text-hazel tracking-[.3em] text-xs uppercase mb-4">Visit Us</p>  
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold leading-tight">Come say hello in Karauli</h2>  <div class="mt-8 space-y-6">  
+    <div class="flex gap-4">  
+      <div class="w-11 h-11 shrink-0 rounded-full bg-sand grid place-items-center text-hazel">  
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>  
+      </div>  
+      <div>  
+        <p class="font-medium">Address</p>  
+        <p class="text-espresso/65 text-sm mt-1">Hazel &amp; Brew, Karauli,<br>Rajasthan, India</p>  
+      </div>  
+    </div>  
+    <div class="flex gap-4">  
+      <div class="w-11 h-11 shrink-0 rounded-full bg-sand grid place-items-center text-hazel">  
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>  
+      </div>  
+      <div>  
+        <p class="font-medium">Opening Hours</p>  
+        <p class="text-espresso/65 text-sm mt-1">Mon – Sun · 10:00 AM – 10:00 PM</p>  
+        <p id="openStatus" class="text-xs mt-2 inline-block px-3 py-1 rounded-full bg-sand text-hazel font-medium"></p>  
+      </div>  
+    </div>  
+    <div class="flex gap-4">  
+      <div class="w-11 h-11 shrink-0 rounded-full bg-sand grid place-items-center text-hazel">  
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>  
+      </div>  
+      <div>  
+        <p class="font-medium">Owner</p>  
+        <p class="text-espresso/65 text-sm mt-1">Abhigyan Kaushik</p>  
+      </div>  
+    </div>  
+  </div>  
+
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Karauli,Rajasthan" class="mt-9 inline-flex items-center gap-2 self-start text-hazel font-medium border-b border-hazel pb-1 hover:gap-3 transition-all">  
+    Get Directions →  
+  </a>  
+</div>  
+
+<div class="reveal rounded-3xl overflow-hidden shadow-xl min-h-[320px] bg-sand">  
+  <iframe title="Map of Karauli, Rajasthan" class="w-full h-full min-h-[320px] md:min-h-[460px]" loading="lazy" style="border:0;filter:sepia(.25) saturate(.9)"  
+    src="https://www.google.com/maps?q=Karauli,Rajasthan&output=embed"></iframe>  
+</div>
+
+  </div>  
+</section>  <!-- CONTACT -->  <section id="contact" class="py-20 md:py-28 bg-espresso text-cream relative overflow-hidden">  
+  <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-hazel/30 blur-3xl"></div>  
+  <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-latte/20 blur-3xl"></div>    <div class="relative max-w-4xl mx-auto px-5 text-center reveal">  
+    <p class="text-latte tracking-[.3em] text-xs uppercase mb-4">Get in Touch</p>  
+    <h2 class="font-serif text-4xl md:text-6xl font-semibold leading-tight">Craving something?<br><span class="italic text-latte">Call or text us.</span></h2>  
+    <p class="mt-5 text-cream/70 max-w-lg mx-auto">Orders, table bookings, birthday plans or just a question — Abhigyan is a message away.</p>  <a href="tel:+919460380160" class="block mt-8 font-serif text-4xl md:text-6xl tracking-wide hover:text-latte transition">+91 94603 80160</a>  
+
+<div class="mt-8 grid sm:grid-cols-3 gap-3 max-w-2xl mx-auto">  
+  <a href="tel:+919460380160" class="pulse-ring flex items-center justify-center gap-2 py-4 rounded-full bg-hazel hover:bg-latte hover:text-espresso transition font-medium">  
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>  
+    Call  
+  </a>  
+  <a href="sms:+919460380160?body=Hello%20Hazel%20%26%20Brew%2C%20" class="flex items-center justify-center gap-2 py-4 rounded-full border border-cream/40 hover:bg-cream hover:text-espresso transition font-medium">  
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>  
+    Text SMS  
+  </a>  
+  <a target="_blank" rel="noopener" href="https://wa.me/919460380160?text=Hello%20Hazel%20%26%20Brew%2C%20I%20would%20like%20to%20order." class="flex items-center justify-center gap-2 py-4 rounded-full bg-[#25D366] text-white hover:brightness-110 transition font-medium">  
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.600 11.600 0 01-4.800-4.200c-.4-.5-1.200-1.600-1.200-3s.7-2 1-2.300a1 1 0 01.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.400 0 .600l-.4.600-.3.400c-.1.200-.3.400-.1.700a8 8 0 002.400 2.200c.5.300.800.200 1.100-.1l.5-.7c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.6.300.1.200.1.800-.1 1.400z"/></svg>  
+    WhatsApp  
+  </a>  
+</div>  
+
+<!-- Quick message form -->  
+<form id="msgForm" class="mt-14 max-w-xl mx-auto text-left bg-cream/5 border border-cream/10 rounded-3xl p-6 md:p-8 backdrop-blur">  
+  <p class="font-serif text-2xl mb-5">Send a quick message</p>  
+  <div class="grid gap-4">  
+    <input id="fName" required type="text" placeholder="Your name" class="w-full bg-transparent border-b border-cream/30 focus:border-latte outline-none py-3 placeholder:text-cream/40">  
+    <textarea id="fMsg" required rows="3" placeholder="Your message / order..." class="w-full bg-transparent border-b border-cream/30 focus:border-latte outline-none py-3 placeholder:text-cream/40 resize-none"></textarea>  
+  </div>  
+  <div class="mt-6 flex flex-col sm:flex-row gap-3">  
+    <button type="submit" data-mode="wa" class="flex-1 py-3.5 rounded-full bg-cream text-espresso font-medium hover:bg-latte transition">Send on WhatsApp</button>  
+    <button type="submit" data-mode="sms" class="flex-1 py-3.5 rounded-full border border-cream/40 hover:bg-cream/10 transition">Send as SMS</button>  
+  </div>  
+</form>
+
+  </div>  
+</section>  <!-- FOOTER -->  <footer class="bg-[#2a1d15] text-cream/60 py-10 text-center text-sm">  
+  <p class="font-serif text-2xl text-cream">Hazel &amp; Brew</p>  
+  <p class="mt-2">Karauli, Rajasthan · <a href="tel:+919460380160" class="hover:text-latte">9460380160</a></p>  
+  <p class="mt-1">Owner: Abhigyan Kaushik</p>  
+  <p class="mt-6 text-xs">© <span id="yr"></span> Hazel &amp; Brew. All rights reserved.</p>  
+</footer>  <!-- MOBILE STICKY ACTION BAR -->  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-cream/95 backdrop-blur border-t border-sand px-4 py-3 flex gap-2" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">  
+  <a href="tel:+919460380160" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-full bg-espresso text-cream text-sm font-medium">  
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>  
+    Call  
+  </a>  
+  <a href="sms:+919460380160" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-full bg-hazel text-cream text-sm font-medium">  
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>  
+    Text  
+  </a>  
+  <a target="_blank" rel="noopener" href="https://wa.me/919460380160?text=Hello%20Hazel%20%26%20Brew" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-full bg-[#25D366] text-white text-sm font-medium">  
+    WhatsApp  
+  </a>  
+</div>  <script>  
+  const PHONE = '919460380160';  
+  
+  const items = [  
+    { cat:'coffee', name:'Hazelnut Latte', desc:'Smooth espresso, steamed milk and roasted hazelnut syrup.', price:130, veg:true, img:'photo-1509042239860-f550ce710b93', emoji:'☕' },  
+    { cat:'coffee', name:'Classic Cappuccino', desc:'Bold espresso topped with velvety milk foam.', price:110, veg:true, img:'photo-1572442388796-11668a67e53d', emoji:'☕' },  
+    { cat:'coffee', name:'Iced Cold Coffee', desc:'Chilled, creamy and just sweet enough.', price:120, veg:true, img:'photo-1461023058943-07fcbe16d735', emoji:'🧋' },  
+    { cat:'sandwich', name:'Grilled Veg Sandwich', desc:'Toasted bread, fresh veggies, cheese and house chutney.', price:90, veg:true, img:'photo-1528735602780-2552fd46c7af', emoji:'🥪' },  
+    { cat:'sandwich', name:'Cheese Corn Sandwich', desc:'Sweet corn and melted cheese, grilled golden.', price:110, veg:true, img:'photo-1553909489-cd47e0907980', emoji:'🥪' },  
+    { cat:'burger', name:'Crispy Veg Burger', desc:'Crunchy patty, lettuce, tomato and signature sauce.', price:90, veg:true, img:'photo-1568901346375-23c9450c58cd', emoji:'🍔' },  
+    { cat:'burger', name:'Double Cheese Burger', desc:'Loaded with two cheese slices and creamy mayo.', price:130, veg:true, img:'photo-1550547660-d9450f859349', emoji:'🍔' },  
+    { cat:'momos', name:'Steamed Veg Momos', desc:'Soft, juicy momos served with spicy red chutney.', price:70, veg:true, img:'photo-1534422298391-e4f8c172dddb', emoji:'🥟' },  
+    { cat:'momos', name:'Fried Momos', desc:'Golden crisp outside, tender inside.', price:90, veg:true, img:'photo-1625220194771-7ebdea0b70b9', emoji:'🥟' },  
+    { cat:'fries', name:'Classic French Fries', desc:'Hot, salted and perfectly crunchy.', price:80, veg:true, img:'photo-1573080496219-bb080dd4f877', emoji:'🍟' },  
+    { cat:'fries', name:'Peri Peri Fries', desc:'Tossed in zesty peri peri seasoning.', price:100, veg:true, img:'photo-1630384060421-cb20d0e0649d', emoji:'🍟' },  
+  ];  
+  
+  const grid = document.getElementById('menuGrid');  
+  
+  function render(cat) {  
+    const list = cat === 'all' ? items : items.filter(i => i.cat === cat);  
+    grid.innerHTML = list.map(i => {  
+      const msg = encodeURIComponent(`Hello Hazel & Brew, I would like to order: ${i.name} (₹${i.price})`);  
+      return `  
+      <article class="menu-card bg-cream rounded-3xl overflow-hidden border border-sand reveal visible">  
+        <div class="aspect-[4/3] overflow-hidden bg-sand relative">  
+          <img class="card-img w-full h-full object-cover" loading="lazy" alt="${i.name}"  
+            src="https://images.unsplash.com/${i.img}?auto=format&fit=crop&w=700&q=75"  
+            onerror="this.parentElement.classList.add('img-fallback');this.outerHTML='${i.emoji}'">  
+          <span class="absolute top-3 left-3 bg-cream/90 backdrop-blur text-[11px] px-3 py-1 rounded-full capitalize text-espresso/80">${i.cat}</span>  
+        </div>  
+        <div class="p-5">  
+          <div class="flex items-start justify-between gap-3">  
+            <h3 class="font-serif text-2xl font-semibold leading-tight flex items-center gap-2">  
+              <span class="w-3.5 h-3.5 border border-green-600 grid place-items-center shrink-0 rounded-sm"><span class="w-1.5 h-1.5 rounded-full bg-green-600"></span></span>  
+              ${i.name}  
+            </h3>  
+            <span class="font-serif text-xl text-hazel font-semibold whitespace-nowrap">₹${i.price}</span>  
+          </div>  
+          <p class="text-sm text-espresso/60 mt-2 leading-relaxed">${i.desc}</p>  
+          <a target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${msg}"  
+             class="mt-5 inline-flex items-center justify-center w-full py-3 rounded-full border border-espresso/20 text-sm font-medium hover:bg-espresso hover:text-cream transition">  
+            Order on WhatsApp  
+          </a>  
+        </div>  
+      </article>`;  
+    }).join('');  
+  }  
+  render('all');  
+  
+  document.querySelectorAll('.tab-btn').forEach(btn => {  
+    btn.addEventListener('click', () => {  
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));  
+      btn.classList.add('active');  
+      render(btn.dataset.cat);  
+    });  
+  });  
+  
+  // Navbar behavior  
+  const nav = document.getElementById('nav');  
+  const logoText = document.getElementById('logoText');  
+  const navLinks = document.getElementById('navLinks');  
+  const burger = document.getElementById('burger');  
+  function onScroll() {  
+    const scrolled = window.scrollY > 40;  
+    nav.classList.toggle('bg-cream/90', scrolled);  
+    nav.classList.toggle('backdrop-blur', scrolled);  
+    nav.classList.toggle('shadow-sm', scrolled);  
+    [logoText, navLinks, burger].forEach(el => {  
+      el.classList.toggle('text-cream', !scrolled);  
+      el.classList.toggle('text-espresso', scrolled);  
+    });  
+    // keep call button text cream  
+  }  
+  window.addEventListener('scroll', onScroll); onScroll();  
+  
+  // Mobile menu  
+  const mm = document.getElementById('mobileMenu');  
+  burger.addEventListener('click', () => mm.classList.toggle('open'));  
+  document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => mm.classList.remove('open')));  
+  
+  // Reveal on scroll  
+  const io = new IntersectionObserver(entries => {  
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });  
+  }, { threshold: .12 });  
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));  
+  
+  // Open/closed status (IST)  
+  (function () {  
+    const el = document.getElementById('openStatus');  
+    const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));  
+    const h = ist.getHours();  
+    const open = h >= 10 && h < 22;  
+    el.textContent = open ? '● Open now' : '● Closed now · Opens 10 AM';  
+    el.style.color = open ? '#2f7d4f' : '#a14b3a';  
+  })();  
+  
+  // Form -> WhatsApp / SMS  
+  document.getElementById('msgForm').addEventListener('submit', function (e) {  
+    e.preventDefault();  
+    const mode = e.submitter ? e.submitter.dataset.mode : 'wa';  
+    const name = document.getElementById('fName').value.trim();  
+    const msg = document.getElementById('fMsg').value.trim();  
+    const text = `Hello Hazel & Brew, I'm ${name}. ${msg}`;  
+    if (mode === 'sms') {  
+      window.location.href = `sms:+${PHONE}?body=${encodeURIComponent(text)}`;  
+    } else {  
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`, '_blank');  
+    }  
+  });  
+  
+  document.getElementById('yr').textContent = new Date().getFullYear();  
+</script>  </body>  
+  </html>
